@@ -1233,7 +1233,7 @@ body.dark-mode .name,body.dark-mode .amount{color:#f9eee4!important}
 /* Logo completo en el encabezado, con los colores de la app. */
 .brand-icon{width:96px!important;height:64px!important;object-fit:contain!important;background:#FEFBE8!important;padding:3px!important;border-radius:10px!important;box-shadow:0 4px 12px rgba(0,0,0,.16)!important}
 @media(max-width:700px){.brand-icon{width:72px!important;height:48px!important}}
-.receiving-panel h2{margin-top:0}.receiving-panel>p{line-height:1.45}.receiving-entry{display:flex;gap:9px;margin:16px 0}.receiving-entry input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}.receiving-entry button{min-width:66px;padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}.receiving-session-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.receiving-lines{padding:0;list-style:none}.receiving-lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:var(--card)}.receiving-history-title{margin:24px 0 10px}.receiving-session{margin:10px 0;padding:10px 0;border-bottom:1px solid var(--line)}.receiving-session h4{margin:4px 0}.receiving-empty{color:var(--muted);font-size:14px}.dark-mode .receiving-entry input{background:#263541;color:#fff;border-color:#465866}
+.receiving-panel h2{margin-top:0}.receiving-panel>p{line-height:1.45}.receiving-entry{display:flex;gap:9px;margin:16px 0}.receiving-entry input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}.receiving-entry button{min-width:66px;padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}.receiving-session-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.receiving-lines{padding:0;list-style:none}.receiving-lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:var(--card)}.receiving-line-main{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-width:0}.receiving-line-main>span:first-child{overflow-wrap:anywhere}.receiving-delete-one{flex:0 0 34px;width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:#fbefed;color:#b34e46;border:1px solid #efd3cf;font-size:21px;font-weight:850;line-height:1}.receiving-delete-all{background:#b6534b!important;color:#fff!important;border:0!important;border-radius:11px!important;padding:9px 13px!important;font-weight:800!important}.receiving-delete-all:disabled,.receiving-delete-one:disabled{opacity:.5;cursor:wait}.receiving-session-tools{flex-wrap:wrap}.receiving-current-actions{display:flex;justify-content:flex-end;margin:8px 0 12px}.receiving-history-title{margin:24px 0 10px}.receiving-session{margin:10px 0;padding:10px 0;border-bottom:1px solid var(--line)}.receiving-session h4{margin:4px 0}.receiving-empty{color:var(--muted);font-size:14px}.dark-mode .receiving-entry input{background:#263541;color:#fff;border-color:#465866}
 
 /* === Ajustes móviles: encabezado ordenado y teclado anclado abajo === */
 @media(max-width:700px){
@@ -1294,6 +1294,26 @@ body.dark-mode .name,body.dark-mode .amount{color:#f9eee4!important}
 body.dark-mode #keypadPanel.show,body.dark-mode #keypadPanel.show .keyhead{background:#302925!important}
 body.dark-mode #keypadPanel.show #selectedName{color:#f9eee4!important}
 
+
+/* Búsqueda rápida de sabores */
+.flavor-search-wrap{display:flex;gap:8px;align-items:center;margin:0 0 13px;padding:8px 10px;border:1px solid #e1e7eb;border-radius:13px;background:#fff;box-shadow:0 4px 14px rgba(27,45,60,.045)}
+.flavor-search-wrap input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#263e50!important;font:inherit;font-size:14px;padding:5px 3px}
+.flavor-search-wrap button{width:34px;min-width:34px;height:34px;min-height:34px;border-radius:50%;background:#f1f4f6;color:#526575;font-size:22px}
+#sundayComparison{margin:0 0 18px;padding:14px;border:1px solid #e1e7eb;border-radius:14px;background:#f7f9fa}
+#sundayComparison h3{margin:0 0 6px;font-size:15px;color:#263e50}
+#sundayComparison .compare-meta{font-size:12px;color:#71808a;margin-bottom:10px}
+#sundayComparison .compare-total{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;background:#eaf0f3;font-weight:800;margin:8px 0 10px;font-size:13px}
+#sundayComparison .compare-table{width:100%;border-collapse:collapse;font-size:12px}
+#sundayComparison .compare-table th,#sundayComparison .compare-table td{padding:7px 5px;border-bottom:1px solid #e2e8ec;text-align:right}
+#sundayComparison .compare-table th:first-child,#sundayComparison .compare-table td:first-child{text-align:left}
+#sundayComparison .delta-up{color:#39785c;font-weight:800}#sundayComparison .delta-down{color:#bd5d55;font-weight:800}#sundayComparison .delta-same{color:#71808a;font-weight:700}
+body.dark-mode .flavor-search-wrap{background:#1b2731;border-color:#344550}
+body.dark-mode .flavor-search-wrap input{color:#edf2f5!important}
+body.dark-mode .flavor-search-wrap button{background:#30424e;color:#f0f4f6}
+body.dark-mode #sundayComparison{background:#1b2731;border-color:#344550;color:#edf2f5}
+body.dark-mode #sundayComparison h3{color:#edf2f5}
+body.dark-mode #sundayComparison .compare-total{background:#293945}
+body.dark-mode #sundayComparison .compare-table th,body.dark-mode #sundayComparison .compare-table td{border-color:#344550}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1318,7 +1338,7 @@ body.dark-mode #keypadPanel.show #selectedName{color:#f9eee4!important}
 <section id="countView">
 <div id="printHeading"><h1>CONTROL DE LATAS</h1><div id="printDate"></div><div id="printTotal"></div></div>
 <div class="top" id="countToolbar"><div><div class="muted">FECHA</div><input id="date" type="date"></div></div>
-
+<div class="flavor-search-wrap"><input id="flavorSearch" type="search" placeholder="Buscar sabor…" autocomplete="off" aria-label="Buscar sabor"><button id="clearFlavorSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
 <div id="catalogList"></div>
 <button id="finishCountBtn" class="finish-count-btn" type="button">✓ Finalizar conteo y limpiar cantidades</button>
 <p class="hint">Tocá el espacio de cada sabor para abrir el teclado de cantidades.</p>
@@ -1327,7 +1347,7 @@ body.dark-mode #keypadPanel.show #selectedName{color:#f9eee4!important}
 <div class="keys"><button data-val="1">1</button><button data-val="1.5">1,5</button><button data-val="0">0</button><button data-val="0.5">0,5</button><button class="undo" id="undoValue" type="button">↶ DESHACER</button><button class="clear" id="clearValue">BORRAR</button><button class="enter" id="enterValue">ENTER ↵</button></div>
 </div></div>
 </section>
-<section id="historyView" class="hidden"><div class="panel"><h2>Historial de conteos</h2><div id="historyList"></div></div></section><section id="receivingView" class="hidden"><div class="panel receiving-panel"><h2>Entrada de mercadería</h2><p class="muted">Anotá cada producto recibido. Cada OK guarda una línea en esta recepción, separada del inventario.</p><div class="receiving-entry"><input id="receivingProduct" type="text" maxlength="120" placeholder="Escribí el sabor o producto" autocomplete="off"><button id="addReceivingProduct" type="button">OK</button></div><div class="receiving-session-tools"><span id="receivingSessionLabel" class="muted">Lista para iniciar una recepción</span><button id="newReceivingSession" class="smallbtn" type="button">＋ Nueva recepción</button></div><div id="receivingCurrent"></div><h3 class="receiving-history-title">Historial de entradas</h3><div id="receivingHistory"></div></div></section>
+<section id="historyView" class="hidden"><div class="panel"><h2>Historial de conteos</h2><div id="sundayComparison"></div><div id="historyList"></div></div></section><section id="receivingView" class="hidden"><div class="panel receiving-panel"><h2>Entrada de mercadería</h2><p class="muted">Anotá cada producto recibido. Cada OK guarda una línea en esta recepción, separada del inventario.</p><div class="receiving-entry"><input id="receivingProduct" type="text" maxlength="120" placeholder="Escribí el sabor o producto" autocomplete="off"><button id="addReceivingProduct" type="button">OK</button></div><div class="receiving-session-tools"><span id="receivingSessionLabel" class="muted">Lista para iniciar una recepción</span><button id="newReceivingSession" class="smallbtn" type="button">＋ Nueva recepción</button></div><div id="receivingCurrent"></div><h3 class="receiving-history-title">Historial de entradas</h3><div id="receivingHistory"></div></div></section>
 <section id="completedReportView" class="hidden"><div class="report-toolbar"><button class="smallbtn" id="backToHistory">← Volver al historial</button><button class="download-btn" id="printCompletedReport">Imprimir / Guardar PDF</button></div><div id="completedReport" class="report-sheet"></div></section>
 <section id="flavorsView" class="hidden"><div class="panel"><h2>Editar categorías y sabores</h2><div id="editList"></div><button class="smallbtn" id="addCategory">+ Agregar categoría</button> <button class="smallbtn" id="restore">Restaurar lista original</button><button class="save-flavors-btn" id="saveFlavorsBtn" type="button">✓ Guardar cambios</button><p class="save-flavors-note">Guardá los cambios para sincronizar los sabores y categorías en todos los dispositivos.</p></div></section>
 </main>
@@ -1353,6 +1373,7 @@ let currentRole = null;
 function canEditCatalog(){ return currentRole?.role === "admin"; }
 const clone=x=>JSON.parse(JSON.stringify(x)), keyCat="control_latas_catalog_v3",keyCounts="control_latas_history_v3";
 let catalog=read(keyCat,original.map(([name,items])=>({id:uid(),name,items:items.map(label=>({id:uid(),label}))})));
+let catalogSearch="";
 let history=read(keyCounts,{}), selected=null, cloudReady=false, saveTimer=null, applyingRemote=false, realtimeChannel=null;const receivingKey="control_latas_receiving_v1";let receivingItems=read(receivingKey,[]),activeReceivingSessionId=null,receivingChannel=null,receivingBusy=false;
 function uid(){return "x"+Math.random().toString(36).slice(2,10)}
 function read(k,f){try{let x=JSON.parse(localStorage.getItem(k));return x??clone(f)}catch{return clone(f)}}
@@ -1440,7 +1461,9 @@ const panel=document.querySelector("#keypadPanel"),list=document.querySelector("
 // Move the keypad out before rebuilding the flavor list, otherwise innerHTML would destroy it.
 if(panel && list.contains(panel)) list.insertAdjacentElement("afterend",panel);
 let values=day();
-list.innerHTML=catalog.map(c=>`<section class="cat"><h2>${esc(c.name)}</h2>${c.items.map(f=>`<div class="flavor" data-row="${f.id}"><span class="name">${esc(f.label)}</span><button class="amount ${values[f.id]===undefined?"empty":""}" data-id="${f.id}">${fmt(values[f.id])}</button></div>`).join("")}</section>`).join("");
+const term=catalogSearch.trim().toLocaleLowerCase("es-AR");
+list.innerHTML=catalog.map(c=>{const matches=c.items.filter(f=>!term||f.label.toLocaleLowerCase("es-AR").includes(term));return matches.length?`<section class="cat"><h2>${esc(c.name)}</h2>${matches.map(f=>`<div class="flavor ${selected===f.id?"is-selected":""}" data-row="${f.id}"><span class="name">${esc(f.label)}</span><button class="amount ${values[f.id]===undefined?"empty":""}" data-id="${f.id}">${fmt(values[f.id])}</button></div>`).join("")}</section>`:""}).join("");
+if(!list.innerHTML)list.innerHTML='<p class="muted">No se encontraron sabores con esa búsqueda.</p>';
 document.querySelectorAll(".amount").forEach(b=>b.onclick=()=>openKey(b.dataset.id));
 if(selected){const row=document.querySelector(`[data-row="${CSS.escape(selected)}"]`);if(row){row.insertAdjacentElement("afterend",panel);panel.classList.add("show");}else{panel.classList.remove("show");}}
 }
@@ -1501,11 +1524,33 @@ document.querySelector("#clearValue").onclick=()=>{if(selected && day()[selected
 document.querySelector("#undoValue").onclick=undoLast;
 document.querySelector("#enterValue").onclick=enterNext;
 document.querySelector("#closeKey").onclick=closeKey;
+const flavorSearch=document.querySelector("#flavorSearch");
+flavorSearch.oninput=()=>{catalogSearch=flavorSearch.value;renderCount();};
+document.querySelector("#clearFlavorSearch").onclick=()=>{flavorSearch.value="";catalogSearch="";renderCount();flavorSearch.focus()};
 dateEl.onchange=()=>{undoStack.length=0;selected=null;document.querySelector("#keypadPanel").classList.remove("show");renderCount()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.view==="flavors"&&!canEditCatalog())return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["count","history","receiving","flavors","completedReport"].forEach(v=>document.querySelector("#"+v+"View").classList.toggle("hidden",v!==b.dataset.view));if(b.dataset.view==="history")renderHistory();if(b.dataset.view==="receiving")renderReceiving();if(b.dataset.view==="flavors")renderEdit();requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"smooth"}))});
+function renderSundayComparison(completed){
+ const host=document.querySelector("#sundayComparison");if(!host)return;
+ const sundays=completed.filter(r=>r?.date&&new Date(r.date+"T12:00:00").getDay()===0).slice().sort((a,b)=>(a.date+(a.completedAt||"")).localeCompare(b.date+(b.completedAt||"")));
+ if(sundays.length<2){host.innerHTML='<h3>Comparación de domingos</h3><p class="muted">Necesitás al menos dos conteos finalizados en domingo para comparar. Cuando los tengas, acá vas a ver las diferencias por sabor.</p>';return;}
+ const previous=sundays[sundays.length-2],latest=sundays[sundays.length-1];
+ const previousValues=previous.values||{},latestValues=latest.values||{};
+ const prevCatalog=Array.isArray(previous.catalog)?previous.catalog:catalog;
+ const latestCatalog=Array.isArray(latest.catalog)?latest.catalog:catalog;
+ const all=new Map();
+ for(const c of [...prevCatalog,...latestCatalog])for(const f of (c.items||[]))all.set(f.id,f.label);
+ const rows=[...all.entries()].map(([id,label])=>{const a=Number(previousValues[id]??0),b=Number(latestValues[id]??0),d=b-a;return {label,a,b,d}}).sort((a,b)=>a.label.localeCompare(b.label,"es"));
+ const totalA=Number(previous.total??Object.values(previousValues).reduce((x,v)=>x+(Number(v)||0),0));
+ const totalB=Number(latest.total??Object.values(latestValues).reduce((x,v)=>x+(Number(v)||0),0));
+ const delta=totalB-totalA;
+ const fmtDelta=n=>`${n>0?"+":""}${fmt(n)}`;
+ host.innerHTML=`<h3>Comparación de domingos</h3><div class="compare-meta">${new Date(previous.date+"T12:00:00").toLocaleDateString("es-AR")} vs. ${new Date(latest.date+"T12:00:00").toLocaleDateString("es-AR")}</div><div class="compare-total"><span>Total anterior: ${fmt(totalA)} · Último: ${fmt(totalB)}</span><strong class="${delta>0?"delta-up":delta<0?"delta-down":"delta-same"}">${fmtDelta(delta)}</strong></div><table class="compare-table"><thead><tr><th>Sabor</th><th>Anterior</th><th>Último</th><th>Dif.</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${fmt(r.a)}</td><td>${fmt(r.b)}</td><td class="${r.d>0?"delta-up":r.d<0?"delta-down":"delta-same"}">${fmtDelta(r.d)}</td></tr>`).join("")}</tbody></table>`;
+}
+
 function renderHistory(){
  const dates=Object.keys(history).filter(d=>!d.startsWith("_")&&Object.keys(history[d]||{}).length).sort().reverse();
  const completed=Array.isArray(history._completed)?history._completed:[];
+ renderSundayComparison(completed);
  const regularHtml=dates.map(d=>`<div class="history-row"><div><strong>${new Date(d+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}</strong><div class="muted">${Object.keys(history[d]).length} sabores cargados · Conteo activo</div></div><div><button class="smallbtn" data-open="${d}">Ver / editar</button> ${canEditCatalog()?`<button class="smallbtn" data-del="${d}">×</button>`:""}</div></div>`).join("");
  const completedHtml=completed.slice().reverse().map((r,i)=>`<div class="history-row"><div><strong>${new Date(r.date+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})} · Finalizado</strong><div class="muted">${Object.keys(r.values||{}).length} sabores · Total: ${fmt(r.total||0)}</div></div><div><button class="smallbtn" data-show-completed="${completed.length-1-i}">Ver registro</button> ${canEditCatalog()?`<button class="smallbtn" data-del-completed="${completed.length-1-i}">×</button>`:""}</div></div>`).join("");
  document.querySelector("#historyList").innerHTML=(completedHtml+regularHtml)||'<p class="muted">Todavía no hay conteos guardados.</p>';
@@ -1705,11 +1750,38 @@ themeToggle?.addEventListener("click",()=>{
 
 function receivingTime(v){return new Date(v).toLocaleString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
 function receivingGroups(){const m=new Map();for(const x of receivingItems){if(!m.has(x.session_id))m.set(x.session_id,[]);m.get(x.session_id).push(x)}return [...m.values()].map(a=>({items:a,created_at:a.map(x=>x.created_at).sort()[0]})).sort((a,b)=>b.created_at.localeCompare(a.created_at))}
-function renderReceiving(){const a=activeReceivingSessionId&&receivingItems.filter(x=>x.session_id===activeReceivingSessionId);document.querySelector("#receivingSessionLabel").textContent=a?.length?"Recepción iniciada · "+receivingTime(a[0].created_at):"Lista para iniciar una recepción";document.querySelector("#receivingCurrent").innerHTML=a?.length?'<ul class="receiving-lines">'+a.map(x=>'<li><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></li>').join('')+'</ul>':'<p class="receiving-empty">Todavía no agregaste productos a esta recepción.</p>';const gs=receivingGroups();document.querySelector("#receivingHistory").innerHTML=gs.length?gs.map(g=>'<div class="receiving-session"><h4>'+receivingTime(g.created_at)+' · '+g.items.length+' productos</h4><ul class="receiving-lines">'+g.items.map(x=>'<li><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></li>').join('')+'</ul></div>').join(''):'<p class="receiving-empty">Todavía no hay entradas guardadas.</p>'}
+function renderReceiving(){
+ const current=activeReceivingSessionId?receivingItems.filter(x=>x.session_id===activeReceivingSessionId):[];
+ document.querySelector("#receivingSessionLabel").textContent=current.length?"Recepción iniciada · "+receivingTime(current[0].created_at):"Lista para iniciar una recepción";
+ const currentHtml=current.length?'<div class="receiving-current-actions"><button class="receiving-delete-all" id="deleteReceivingAll" type="button">Eliminar todo</button></div><ul class="receiving-lines">'+current.map(x=>'<li><div class="receiving-line-main"><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></div><button class="receiving-delete-one" type="button" data-delete-receiving="'+esc(x.id)+'" aria-label="Eliminar '+esc(x.product_name)+'" title="Eliminar este producto">×</button></li>').join('')+'</ul>':'<p class="receiving-empty">Todavía no agregaste productos a esta recepción.</p>';
+ document.querySelector("#receivingCurrent").innerHTML=currentHtml;
+ const gs=receivingGroups();
+ document.querySelector("#receivingHistory").innerHTML=gs.length?gs.map(g=>'<div class="receiving-session"><h4>'+receivingTime(g.created_at)+' · '+g.items.length+' productos</h4><ul class="receiving-lines">'+g.items.map(x=>'<li><div class="receiving-line-main"><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></div></li>').join('')+'</ul></div>').join(''):'<p class="receiving-empty">Todavía no hay entradas guardadas.</p>';
+ const clear=document.querySelector("#deleteReceivingAll");if(clear)clear.onclick=deleteAllReceivingItems;
+ document.querySelectorAll("[data-delete-receiving]").forEach(btn=>btn.onclick=()=>deleteReceivingItem(btn.dataset.deleteReceiving));
+}
+async function deleteReceivingItem(id){
+ if(receivingBusy)return;const item=receivingItems.find(x=>x.id===id&&x.session_id===activeReceivingSessionId);if(!item)return;
+ if(!confirm('¿Eliminar «'+item.product_name+'» de esta recepción?'))return;
+ receivingBusy=true;const btn=document.querySelector('[data-delete-receiving="'+CSS.escape(id)+'"]');if(btn)btn.disabled=true;
+ try{if(item.cloud_synced){const {error}=await supabase.from("control_latas_receiving_items").delete().eq("id",id);if(error)throw error;}
+ receivingItems=receivingItems.filter(x=>x.id!==id);saveReceivingLocal();renderReceiving();setSyncState(item.cloud_synced?"Entrada actualizada":"Borrado guardado localmente");
+ }catch(e){console.error(e);alert('No se pudo borrar el producto en la nube. Revisá los permisos de borrado de la tabla de entradas.');renderReceiving();}
+ finally{receivingBusy=false;}
+}
+async function deleteAllReceivingItems(){
+ if(receivingBusy||!activeReceivingSessionId)return;const items=receivingItems.filter(x=>x.session_id===activeReceivingSessionId);if(!items.length)return;
+ if(!confirm('¿Eliminar todos los '+items.length+' productos de ESTA recepción? Las otras recepciones y los inventarios de los domingos no se modificarán.'))return;
+ receivingBusy=true;const btn=document.querySelector("#deleteReceivingAll");if(btn)btn.disabled=true;
+ try{const cloudIds=items.filter(x=>x.cloud_synced).map(x=>x.id);if(cloudIds.length){const {error}=await supabase.from("control_latas_receiving_items").delete().in("id",cloudIds);if(error)throw error;}
+ receivingItems=receivingItems.filter(x=>x.session_id!==activeReceivingSessionId);saveReceivingLocal();renderReceiving();setSyncState("Recepción vaciada");
+ }catch(e){console.error(e);alert('No se pudo vaciar la recepción en la nube. Revisá los permisos de borrado de la tabla de entradas.');renderReceiving();}
+ finally{receivingBusy=false;}
+}
 function saveReceivingLocal(){localStorage.setItem(receivingKey,JSON.stringify(receivingItems))}
 async function addReceivingItem(){if(receivingBusy)return;const input=document.querySelector("#receivingProduct"),name=input.value.trim();if(!name){input.focus();return}if(!activeReceivingSessionId)activeReceivingSessionId=crypto.randomUUID();const u=await supabase.auth.getUser(),x={id:crypto.randomUUID(),session_id:activeReceivingSessionId,product_name:name,created_at:new Date().toISOString(),created_by:u.data.user?.id||null};receivingItems.push(x);saveReceivingLocal();input.value="";renderReceiving();receivingBusy=true;try{if(!cloudReady)throw Error("Sin conexión");const {error}=await supabase.from("control_latas_receiving_items").insert(x);if(error)throw error;x.cloud_synced=true;saveReceivingLocal();setSyncState("Entrada sincronizada")}catch(e){setSyncState("Entrada guardada localmente; falta sincronizar.");console.error(e)}finally{receivingBusy=false;input.focus()}}
 async function syncReceivingOptional(){try{await initializeReceivingCloud()}catch(e){console.error("No se pudo cargar Entrada de mercadería; revisá la migración SQL:",e);renderReceiving();setSyncState("Inventario sincronizado · revisar configuración de entradas")}}
-async function initializeReceivingCloud(){const {data,error}=await supabase.from("control_latas_receiving_items").select("id,session_id,product_name,created_at,created_by").order("created_at");if(error)throw error;const m=new Map(receivingItems.map(x=>[x.id,x]));for(const x of data||[])m.set(x.id,{...x,cloud_synced:true});receivingItems=[...m.values()].sort((a,b)=>a.created_at.localeCompare(b.created_at));saveReceivingLocal();for(const x of receivingItems.filter(x=>!x.cloud_synced)){const {error:e}=await supabase.from("control_latas_receiving_items").insert({id:x.id,session_id:x.session_id,product_name:x.product_name,created_at:x.created_at,created_by:x.created_by});if(!e)x.cloud_synced=true;else if(e.code!=="23505")console.error(e)}saveReceivingLocal();if(receivingChannel)await supabase.removeChannel(receivingChannel);receivingChannel=supabase.channel("control-latas-receiving-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"control_latas_receiving_items"},p=>{const x=p.new;if(x?.id&&!receivingItems.some(y=>y.id===x.id)){receivingItems.push({...x,cloud_synced:true});saveReceivingLocal();renderReceiving()}}).subscribe();renderReceiving()}
+async function initializeReceivingCloud(){const {data,error}=await supabase.from("control_latas_receiving_items").select("id,session_id,product_name,created_at,created_by").order("created_at");if(error)throw error;const m=new Map(receivingItems.map(x=>[x.id,x]));for(const x of data||[])m.set(x.id,{...x,cloud_synced:true});receivingItems=[...m.values()].sort((a,b)=>a.created_at.localeCompare(b.created_at));saveReceivingLocal();for(const x of receivingItems.filter(x=>!x.cloud_synced)){const {error:e}=await supabase.from("control_latas_receiving_items").insert({id:x.id,session_id:x.session_id,product_name:x.product_name,created_at:x.created_at,created_by:x.created_by});if(!e)x.cloud_synced=true;else if(e.code!=="23505")console.error(e)}saveReceivingLocal();if(receivingChannel)await supabase.removeChannel(receivingChannel);receivingChannel=supabase.channel("control-latas-receiving-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"control_latas_receiving_items"},p=>{const x=p.new;if(x?.id&&!receivingItems.some(y=>y.id===x.id)){receivingItems.push({...x,cloud_synced:true});saveReceivingLocal();renderReceiving()}}).on("postgres_changes",{event:"DELETE",schema:"public",table:"control_latas_receiving_items"},p=>{const id=p.old?.id;if(id){receivingItems=receivingItems.filter(x=>x.id!==id);saveReceivingLocal();renderReceiving()}}).subscribe();renderReceiving()}
 document.querySelector("#addReceivingProduct").onclick=addReceivingItem;document.querySelector("#receivingProduct").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addReceivingItem()}};document.querySelector("#newReceivingSession").onclick=()=>{activeReceivingSessionId=crypto.randomUUID();renderReceiving();document.querySelector("#receivingProduct").focus()};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 renderCount();
