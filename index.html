@@ -1402,6 +1402,105 @@ main{max-width:900px;padding:14px 14px 46px}
  #countView .keys button{height:60px}
 }
 
+
+
+/* ===== Ajuste final responsive PC + iPhone (referencia La Frantina) ===== */
+:root{--coral:#fe665b;--cream:#fefbe8;--ink:#2b211d;--paper:#fefbe8;--card:#fffdfa;--line:#eadbd1;--muted:#887a72;--soft:#fff0e9;--deep:#79392f}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{background:var(--cream)!important;color:var(--ink)}
+header{
+ position:relative;top:auto;z-index:20;
+ background:linear-gradient(135deg,#c65349 0%,#d26054 100%)!important;
+ color:#fff;border-radius:0 0 22px 22px;border-bottom:1px solid #e9a69a;
+ padding:12px clamp(14px,3vw,34px) 13px;box-shadow:0 5px 18px rgba(107,49,39,.13)
+}
+.header-main{
+ display:flex!important;align-items:center;justify-content:space-between;gap:18px;
+ width:100%;max-width:1120px;min-height:0;margin:0 auto 12px!important
+}
+.brand-stack{display:flex;flex:0 0 auto;align-items:center;gap:8px}
+.brand-icon{width:68px!important;height:68px!important;object-fit:contain;border-radius:15px;background:#fff9ed;box-shadow:0 3px 10px #6b2c2428}
+.theme-toggle{background:#ffffff24!important;border:1px solid #ffffff65!important;color:#fff!important;padding:7px 11px!important}
+.header-tools{display:flex;flex:1;justify-content:flex-end;min-width:0}
+#headerTools{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;min-width:0}
+#headerTools .top{
+ display:flex!important;flex:0 1 auto;align-items:center;gap:8px!important;width:auto;min-width:0;
+ padding:7px 10px!important;margin:0!important;border:1px solid #ffffff55!important;
+ border-radius:13px!important;background:#ffffff24!important;color:#fff!important;box-shadow:none!important
+}
+#headerTools .top>div{display:flex;align-items:center;gap:7px}
+#headerTools .top .muted{display:block!important;color:#fff!important;font-size:9px!important}
+#headerTools input[type=date]{width:135px;max-width:135px;height:34px;background:#fffaf0;color:#49352e}
+#headerTools #accountBar{display:flex!important;flex:0 1 auto;align-items:center;justify-content:flex-end;gap:8px!important;width:auto;min-width:0;margin:0!important;padding:6px 8px!important;border:1px solid #ffffff55!important;border-radius:13px!important;background:#ffffff24!important;color:#fff!important;box-shadow:none!important}
+#headerTools #accountBar>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#headerTools #syncState{display:none!important}
+#headerTools #roleLabel{margin:0!important;background:#fff8ed!important;color:#77382f!important}
+#headerTools #accountActions{display:flex;gap:6px!important}
+#headerTools #accountBar button{min-height:34px;padding:7px 10px!important;background:#fff8ed!important;color:#4b342d!important;border:1px solid #fff!important;font-size:11px!important}
+#headerTools #accountBar #signOutBtn{background:transparent!important;color:#fff!important;border:1px solid #ffffff88!important}
+header nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;width:100%;max-width:1120px;margin:0 auto!important}
+header nav button{min-height:52px!important;border-radius:13px!important;background:#ffffff25!important;border:1px solid #ffffff68!important;color:#fff!important;font-size:19px!important;gap:3px!important}
+header nav button span{font-size:11px!important;color:inherit!important}
+header nav button.active{background:var(--cream)!important;color:#c65349!important;border-color:var(--cream)!important;box-shadow:0 3px 10px #672d2730!important}
+main{width:100%;max-width:1120px!important;margin:0 auto!important;padding:16px clamp(14px,3vw,30px) 48px!important}
+#dashboardView{display:grid;gap:13px}
+.welcome-card{min-height:82px;padding:18px 20px!important;background:linear-gradient(115deg,#ffe8dc,#fff4e9)!important;border:1px solid #f0c9b8!important;border-radius:18px!important}
+.dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.stat-card{min-height:112px;padding:17px!important;background:#fffdfa!important;border:1px solid #eadbd1!important;border-radius:18px!important}
+.dashboard-alerts,.panel{background:#fffdfa!important;border:1px solid #eadbd1!important;border-radius:18px!important;box-shadow:0 4px 16px rgba(92,48,35,.06)!important}
+.stock-row,.movement-row{min-height:48px;padding:10px 2px!important}
+#countView .keys{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#countView .keys .undo{grid-column:span 2!important}
+#countView .keys .clear{grid-column:span 1!important}
+#countView .keys .enter{grid-column:span 1!important}
+@media(min-width:900px){
+ .header-main{margin-bottom:13px!important}
+ #dashboardView{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #dashboardView .welcome-card,#dashboardView .dashboard-grid{grid-column:1/-1}
+ #dashboardView .dashboard-alerts,#dashboardView .panel:last-child{min-width:0}
+}
+@media(max-width:760px){
+ header{padding:10px 12px 12px;border-radius:0 0 18px 18px}
+ .header-main{display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;gap:10px!important;align-items:center!important;margin-bottom:10px!important}
+ .brand-stack{grid-column:1;grid-row:1;align-items:center;gap:5px}
+ .brand-icon{width:58px!important;height:58px!important;border-radius:13px!important}
+ .theme-toggle{font-size:9px!important;padding:5px 6px!important;white-space:nowrap}
+ .header-tools{grid-column:2;grid-row:1;width:100%;min-width:0}
+ #headerTools{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;width:100%}
+ #headerTools .top{display:flex!important;justify-content:center;min-height:38px;padding:4px 7px!important}
+ #headerTools .top .muted{font-size:8px!important}
+ #headerTools input[type=date]{width:130px;max-width:130px;height:30px;font-size:11px;padding:4px 6px}
+ #headerTools #accountBar{width:100%;justify-content:space-between;padding:4px 6px!important;min-height:36px}
+ #headerTools #accountBar>span{display:flex!important;min-width:0}
+ #headerTools #roleLabel{font-size:9px!important;padding:3px 6px!important}
+ #headerTools #accountBar button{font-size:10px!important;min-height:29px;padding:5px 8px!important}
+ header nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ header nav button{min-height:43px!important;padding:6px 3px!important;font-size:16px!important;border-radius:11px!important}
+ header nav button span{font-size:10px!important}
+ main{padding:12px 11px calc(36px + env(safe-area-inset-bottom))!important}
+ .welcome-card{min-height:74px;padding:14px!important}
+ .welcome-card strong{font-size:17px!important}
+ .welcome-mark{font-size:30px!important}
+ .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .stat-card{min-height:100px;padding:12px 10px!important;gap:8px!important}
+ .stat-icon{font-size:23px!important}
+ .stat-card strong{font-size:24px!important}
+ .stat-card small{font-size:12px!important}
+ .panel{padding:14px!important}
+ .stock-row,.movement-row{gap:8px;min-height:46px;font-size:14px}
+}
+@media(max-width:390px){
+ .header-main{grid-template-columns:58px minmax(0,1fr)!important;gap:7px!important}
+ .brand-icon{width:52px!important;height:52px!important}
+ #headerTools input[type=date]{width:116px;max-width:116px}
+ #headerTools #accountBar button{font-size:9px!important;padding:5px 6px!important}
+ header nav{gap:4px!important}
+ header nav button{min-height:41px!important}
+ .stat-card{padding:10px 8px!important}
+ .stat-card strong{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1841,7 +1940,7 @@ function applyTheme(mode){
   if(themeMeta) themeMeta.setAttribute("content", night ? "#111820" : "#34495e");
 }
 let savedTheme = "day";
-try{ savedTheme = localStorage.getItem("control_latas_theme") || "day"; }catch(e){}
+try{ if(localStorage.getItem("control_latas_theme_v2") !== "1"){ localStorage.setItem("control_latas_theme","day"); localStorage.setItem("control_latas_theme_v2","1"); } savedTheme = localStorage.getItem("control_latas_theme") || "day"; }catch(e){}
 applyTheme(savedTheme);
 themeToggle?.addEventListener("click",()=>{
   const next = document.body.classList.contains("dark-mode") ? "day" : "night";
