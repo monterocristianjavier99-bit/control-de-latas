@@ -1756,13 +1756,13 @@ function renderReceiving(){
  const currentHtml=current.length?'<div class="receiving-current-actions"><button class="receiving-delete-all" id="deleteReceivingAll" type="button">Eliminar todo</button></div><ul class="receiving-lines">'+current.map(x=>'<li><div class="receiving-line-main"><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></div><button class="receiving-delete-one" type="button" data-delete-receiving="'+esc(x.id)+'" aria-label="Eliminar '+esc(x.product_name)+'" title="Eliminar este producto">×</button></li>').join('')+'</ul>':'<p class="receiving-empty">Todavía no agregaste productos a esta recepción.</p>';
  document.querySelector("#receivingCurrent").innerHTML=currentHtml;
  const gs=receivingGroups();
- document.querySelector("#receivingHistory").innerHTML=gs.length?gs.map(g=>'<div class="receiving-session"><h4>'+receivingTime(g.created_at)+' · '+g.items.length+' productos</h4><ul class="receiving-lines">'+g.items.map(x=>'<li><div class="receiving-line-main"><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></div></li>').join('')+'</ul></div>').join(''):'<p class="receiving-empty">Todavía no hay entradas guardadas.</p>';
+ document.querySelector("#receivingHistory").innerHTML=gs.length?gs.map(g=>'<div class="receiving-session"><h4>'+receivingTime(g.created_at)+' · '+g.items.length+' productos</h4><ul class="receiving-lines">'+g.items.map(x=>'<li><div class="receiving-line-main"><span>'+esc(x.product_name)+'</span><span>'+receivingTime(x.created_at)+'</span></div><button class="receiving-delete-one" type="button" data-delete-receiving="'+esc(x.id)+'" aria-label="Eliminar '+esc(x.product_name)+'" title="Eliminar este producto">×</button></li>').join('')+'</ul></div>').join(''):'<p class="receiving-empty">Todavía no hay entradas guardadas.</p>';
  const clear=document.querySelector("#deleteReceivingAll");if(clear)clear.onclick=deleteAllReceivingItems;
  document.querySelectorAll("[data-delete-receiving]").forEach(btn=>btn.onclick=()=>deleteReceivingItem(btn.dataset.deleteReceiving));
 }
 async function deleteReceivingItem(id){
- if(receivingBusy)return;const item=receivingItems.find(x=>x.id===id&&x.session_id===activeReceivingSessionId);if(!item)return;
- if(!confirm('¿Eliminar «'+item.product_name+'» de esta recepción?'))return;
+ if(receivingBusy)return;const item=receivingItems.find(x=>x.id===id);if(!item)return;
+ if(!confirm('¿Eliminar «'+item.product_name+'» de la entrada guardada?'))return;
  receivingBusy=true;const btn=document.querySelector('[data-delete-receiving="'+CSS.escape(id)+'"]');if(btn)btn.disabled=true;
  try{if(item.cloud_synced){const {error}=await supabase.from("control_latas_receiving_items").delete().eq("id",id);if(error)throw error;}
  receivingItems=receivingItems.filter(x=>x.id!==id);saveReceivingLocal();renderReceiving();setSyncState(item.cloud_synced?"Entrada actualizada":"Borrado guardado localmente");
