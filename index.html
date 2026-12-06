@@ -1517,37 +1517,6 @@ main{width:100%;max-width:1120px!important;margin:0 auto!important;padding:16px 
 #saveCompletedEdit{background:var(--coral,#FE665B);color:white}
 #cancelCompletedEdit{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .completed-edit-note{font-size:13px;color:var(--muted);line-height:1.4}
-
-
-/* CORRECCIÓN ANDROID: permitir desplazamiento vertical natural en toda la página de conteo.
-   El teclado sigue apareciendo debajo del sabor seleccionado, pero no bloquea el gesto de scroll. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  touch-action: pan-y pinch-zoom !important;
-  overscroll-behavior-y: auto !important;
-}
-#appShell, main, #countView, #catalogList, #catalogList .cat {
-  min-height: 0 !important;
-  overflow-x: visible !important;
-  overflow-y: visible !important;
-  touch-action: pan-y pinch-zoom !important;
-}
-#catalogList .flavor,
-#catalogList .flavor .name,
-#catalogList .flavor .amount {
-  touch-action: pan-y !important;
-}
-#keypadPanel, #keypadPanel.show {
-  touch-action: pan-y !important;
-  overscroll-behavior: auto !important;
-}
-#keypadPanel button {
-  touch-action: manipulation !important;
-}
-
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1795,19 +1764,19 @@ function renderHistory(){
  const dates=Object.keys(history).filter(d=>!d.startsWith("_")&&Object.keys(history[d]||{}).length).sort().reverse();
  const completed=Array.isArray(history._completed)?history._completed:[];
  renderSundayComparison(completed);
- const regularHtml=dates.map(d=>`<div class="history-row"><div><strong>${new Date(d+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}</strong><div class="muted">${Object.keys(history[d]).length} sabores cargados · Conteo activo</div></div><div><button class="smallbtn" data-open="${d}">Ver / editar</button> ${canEditCatalog()?`<button class="smallbtn" data-del="${d}">×</button>`:""}</div></div>`).join("");
- const completedHtml=completed.slice().reverse().map((r,i)=>`<div class="history-row"><div><strong>${new Date(r.date+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})} · Finalizado</strong><div class="muted">${Object.keys(r.values||{}).length} sabores · Total: ${fmt(r.total||0)}</div></div><div><button class="smallbtn" data-show-completed="${completed.length-1-i}">Ver registro</button> ${canEditCatalog()?`<button class="smallbtn" data-edit-completed="${completed.length-1-i}">Editar conteo</button><button class="smallbtn" data-del-completed="${completed.length-1-i}">×</button>`:""}</div></div>`).join("");
+ const regularHtml=dates.map(d=>`<div class="history-row"><div><strong>${new Date(d+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}</strong><div class="muted">${Object.keys(history[d]).length} sabores cargados · Conteo activo</div></div><div>${canEditCatalog()?`<button class="smallbtn" data-open="${d}">Ver / editar</button><button class="smallbtn" data-del="${d}">×</button>`:`<span class="muted">Solo administrador puede modificar</span>`}</div></div>`).join("");
+ const completedHtml=completed.slice().reverse().map((r,i)=>`<div class="history-row"><div><strong>${new Date(r.date+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})} · Finalizado</strong><div class="muted">${Object.keys(r.values||{}).length} sabores · Total: ${fmt(r.total||0)}</div></div><div><button class="smallbtn" data-show-completed="${completed.length-1-i}">Ver registro</button> ${canEditCatalog()?`<button class="smallbtn" data-edit-completed="${completed.length-1-i}">Editar conteo</button><button class="smallbtn" data-del-completed="${completed.length-1-i}">×</button>`:`<span class="muted">Lectura y PDF</span>`}</div></div>`).join("");
  document.querySelector("#historyList").innerHTML=(completedHtml+regularHtml)||'<p class="muted">Todavía no hay conteos guardados.</p>';
  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{dateEl.value=b.dataset.open;document.querySelector('[data-view="count"]').click();renderCount()});
- document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!canEditCatalog())return;if(confirm("¿Borrar este conteo activo?")){delete history[b.dataset.del];save();renderHistory()}});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(currentRole?.role!=="admin")return;if(confirm("¿Borrar este conteo activo?")){delete history[b.dataset.del];save();renderHistory()}});
  document.querySelectorAll("[data-show-completed]").forEach(b=>b.onclick=()=>openCompletedReport(+b.dataset.showCompleted));
  document.querySelectorAll("[data-edit-completed]").forEach(b=>b.onclick=()=>openCompletedEditor(+b.dataset.editCompleted));
- document.querySelectorAll("[data-del-completed]").forEach(b=>b.onclick=()=>{if(!canEditCatalog())return;if(confirm("¿Borrar este registro del historial?")){history._completed.splice(+b.dataset.delCompleted,1);save();renderHistory()}});
+ document.querySelectorAll("[data-del-completed]").forEach(b=>b.onclick=()=>{if(currentRole?.role!=="admin")return;if(confirm("¿Borrar este registro del historial?")){history._completed.splice(+b.dataset.delCompleted,1);save();renderHistory()}});
 }
 
 let editingCompletedIndex=null;
 function openCompletedEditor(index){
- if(!canEditCatalog()){alert("Solo el administrador puede editar conteos finalizados.");return;}
+ if(currentRole?.role!=="admin"){alert("Solo el administrador puede editar conteos finalizados.");return;}
  const records=Array.isArray(history._completed)?history._completed:[];const record=records[index];if(!record)return;
  editingCompletedIndex=index;
  const saved=record.values||{};const savedCatalog=Array.isArray(record.catalog)?record.catalog:catalog;
@@ -1819,7 +1788,7 @@ function closeCompletedEditor(){const modal=document.querySelector("#editComplet
 document.querySelector("#cancelCompletedEdit").onclick=closeCompletedEditor;
 document.querySelector("#editCompletedModal").addEventListener("click",e=>{if(e.target.id==="editCompletedModal")closeCompletedEditor()});
 document.querySelector("#saveCompletedEdit").onclick=async()=>{
- if(!canEditCatalog()||editingCompletedIndex===null)return;const records=Array.isArray(history._completed)?history._completed:[];const record=records[editingCompletedIndex];if(!record)return;
+ if(currentRole?.role!=="admin"||editingCompletedIndex===null)return;const records=Array.isArray(history._completed)?history._completed:[];const record=records[editingCompletedIndex];if(!record)return;
  const nextValues={};let invalid=false;document.querySelectorAll("[data-completed-value]").forEach(input=>{const raw=input.value.trim();if(raw==="")return;const normalized=raw.replace(",",".");const value=Number(normalized);if(!Number.isFinite(value)||value<0||Math.round(value*2)!==value*2){invalid=true;input.setCustomValidity("Ingresá un número válido en incrementos de 0,5.");input.reportValidity();return;}nextValues[input.dataset.completedValue]=value;input.setCustomValidity("")});
  if(invalid)return;const total=Object.values(nextValues).reduce((sum,value)=>sum+value,0);if(!confirm(`¿Guardar las correcciones de este conteo? El nuevo total será ${fmt(total)} latas.`))return;
  const before=clone(record.values||{});const previousTotal=Number(record.total||0);record.values=nextValues;record.total=total;record.updatedAt=new Date().toISOString();record.edits=Array.isArray(record.edits)?record.edits:[];record.edits.push({at:record.updatedAt,by:document.querySelector("#accountEmail")?.textContent||"Usuario",previousValues:before,previousTotal});
