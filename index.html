@@ -1260,40 +1260,42 @@ body.dark-mode .name,body.dark-mode .amount{color:#f9eee4!important}
  header nav{gap:4px!important}
  header nav button{font-size:9px!important;padding:6px 2px!important}
 }
-/* El panel deja de ocupar espacio dentro de la lista: queda fijo sobre el borde inferior. */
+/* Teclado contextual: aparece inmediatamente debajo del sabor seleccionado. */
 #keypadPanel.show{
- position:fixed!important;
- left:50%!important;
- bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;
+ position:relative!important;
+ inset:auto!important;
+ left:auto!important;
+ bottom:auto!important;
  top:auto!important;
- transform:translateX(-50%)!important;
- width:min(760px,calc(100vw - 20px))!important;
- max-height:42vh!important;
- overflow-y:auto!important;
- z-index:3000!important;
- margin:0!important;
+ transform:none!important;
+ width:100%!important;
+ max-height:none!important;
+ overflow:visible!important;
+ z-index:5!important;
+ display:block!important;
+ margin:10px 0 14px!important;
  padding:12px!important;
  border:1px solid rgba(254,102,91,.35)!important;
- border-radius:18px!important;
- box-shadow:0 12px 38px rgba(35,24,20,.28)!important;
+ border-radius:16px!important;
+ box-shadow:0 5px 18px rgba(35,24,20,.10)!important;
  background:#FEFBE8!important;
+ scroll-margin:110px 0 24px!important;
 }
-#keypadPanel.show .keyhead{position:sticky;top:0;z-index:2;background:#FEFBE8;padding:2px 0 8px;margin:0 0 8px!important}
+#keypadPanel.show .keyhead{position:relative!important;top:auto!important;z-index:1;background:#FEFBE8;padding:2px 0 8px;margin:0 0 8px!important}
 #keypadPanel.show .keyhead .muted{font-size:10px!important;font-weight:850!important;letter-spacing:.12em;color:#a36b60!important}
 #keypadPanel.show #selectedName{display:block!important;color:#493b37!important;font-size:17px!important;font-weight:900!important;line-height:1.25!important;overflow-wrap:anywhere}
-#keypadPanel.show .keys{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
-#keypadPanel.show .keys button{height:48px!important;min-height:48px!important;font-size:21px!important;border-radius:11px!important}
+#keypadPanel.show .keys{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+#keypadPanel.show .keys button{height:52px!important;min-height:48px!important;font-size:20px!important;border-radius:11px!important}
 #keypadPanel.show .keys .clear,#keypadPanel.show .keys .undo{font-size:12px!important}
-#keypadPanel.show .keys .enter{height:45px!important;min-height:45px!important;grid-column:1/-1!important}
+#keypadPanel.show .keys .enter{height:48px!important;min-height:45px!important;grid-column:auto!important}
 .flavor[data-row].is-selected{background:#fff0e9!important;border-radius:10px!important;padding-left:10px!important;padding-right:10px!important}
 @media(max-width:700px){
- body:has(#keypadPanel.show) main{padding-bottom:calc(46vh + env(safe-area-inset-bottom) + 28px)!important}
- #keypadPanel.show{max-height:40vh!important;width:calc(100vw - 16px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
- #keypadPanel.show .keys button{height:43px!important;min-height:43px!important}
+ body:has(#keypadPanel.show) main{padding-bottom:46px!important}
+ #keypadPanel.show{width:100%!important;margin-top:8px!important}
+ #keypadPanel.show .keys button{height:48px!important;min-height:44px!important}
 }
 body.dark-mode #keypadPanel.show,body.dark-mode #keypadPanel.show .keyhead{background:#302925!important}
 body.dark-mode #keypadPanel.show #selectedName{color:#f9eee4!important}
-
 
 /* Búsqueda rápida de sabores */
 .flavor-search-wrap{display:flex;gap:8px;align-items:center;margin:0 0 13px;padding:8px 10px;border:1px solid #e1e7eb;border-radius:13px;background:#fff;box-shadow:0 4px 14px rgba(27,45,60,.045)}
@@ -1689,16 +1691,16 @@ function openKey(id){
  const f=entries().find(x=>x.id===id);
  document.querySelector("#selectedName").textContent=f?.label||"Sabor";
  renderCount();
- // Mantener visible la fila elegida por encima del teclado fijo en móviles.
+ // El teclado queda debajo del sabor elegido; solo acercamos la fila si quedó fuera de vista.
  requestAnimationFrame(()=>{
    const row=document.querySelector(`[data-row="${CSS.escape(id)}"]`);
-   if(!row)return;
    const panel=document.querySelector("#keypadPanel");
-   const cover=panel?.getBoundingClientRect().height||250;
+   if(!row||!panel)return;
    const rect=row.getBoundingClientRect();
-   const safeBottom=window.innerHeight-cover-12;
-   if(rect.bottom>safeBottom) window.scrollBy({top:rect.bottom-safeBottom,behavior:"smooth"});
-   else if(rect.top<145) window.scrollBy({top:rect.top-145,behavior:"smooth"});
+   const headerGap=110;
+   if(rect.top<headerGap || rect.bottom>window.innerHeight-110){
+     row.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"});
+   }
  });
 }
 function updateSelectedAmount(){if(!selected)return;const value=day()[selected],button=document.querySelector(`.amount[data-id="${CSS.escape(selected)}"]`);if(button){button.textContent=fmt(value);button.classList.toggle("empty",value===undefined);}}
@@ -1718,21 +1720,9 @@ function enterNext(){
  if(nextRow && panel){
    nextRow.insertAdjacentElement("afterend",panel);
    panel.classList.add("show");
-   // On iOS Safari, scrollIntoView is more reliable than window.scrollTo when
-   // a keypad panel is reinserted after each row. Wait two frames so layout settles.
+   // Mantener el siguiente sabor seleccionado a la vista; el teclado permanece debajo.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-     panel.scrollIntoView({behavior:"smooth",block:"end",inline:"nearest"});
-     // Fallback for Safari's visual viewport / embedded browser scrolling.
-     setTimeout(()=>{
-       const bottom=panel.getBoundingClientRect().bottom;
-       const visibleBottom=(window.visualViewport?.height||window.innerHeight)-18;
-       if(bottom>visibleBottom){
-         const delta=bottom-visibleBottom;
-         const scroller=document.scrollingElement||document.documentElement;
-         scroller.scrollTop+=delta;
-         window.scrollBy({top:delta,behavior:"smooth"});
-       }
-     },180);
+     nextRow.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"});
    }));
  }
 }
