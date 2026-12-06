@@ -1517,6 +1517,37 @@ main{width:100%;max-width:1120px!important;margin:0 auto!important;padding:16px 
 #saveCompletedEdit{background:var(--coral,#FE665B);color:white}
 #cancelCompletedEdit{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .completed-edit-note{font-size:13px;color:var(--muted);line-height:1.4}
+
+
+/* CORRECCIÓN ANDROID: permitir desplazamiento vertical natural en toda la página de conteo.
+   El teclado sigue apareciendo debajo del sabor seleccionado, pero no bloquea el gesto de scroll. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y pinch-zoom !important;
+  overscroll-behavior-y: auto !important;
+}
+#appShell, main, #countView, #catalogList, #catalogList .cat {
+  min-height: 0 !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  touch-action: pan-y pinch-zoom !important;
+}
+#catalogList .flavor,
+#catalogList .flavor .name,
+#catalogList .flavor .amount {
+  touch-action: pan-y !important;
+}
+#keypadPanel, #keypadPanel.show {
+  touch-action: pan-y !important;
+  overscroll-behavior: auto !important;
+}
+#keypadPanel button {
+  touch-action: manipulation !important;
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
