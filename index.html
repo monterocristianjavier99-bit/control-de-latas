@@ -1517,6 +1517,37 @@ main{width:100%;max-width:1120px!important;margin:0 auto!important;padding:16px 
 #saveCompletedEdit{background:var(--coral,#FE665B);color:white}
 #cancelCompletedEdit{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .completed-edit-note{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* CORRECCIÓN ANDROID: permitir desplazamiento vertical natural en toda la página de conteo.
+   El teclado sigue apareciendo debajo del sabor seleccionado, pero no bloquea el gesto de scroll. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y pinch-zoom !important;
+  overscroll-behavior-y: auto !important;
+}
+#appShell, main, #countView, #catalogList, #catalogList .cat {
+  min-height: 0 !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  touch-action: pan-y pinch-zoom !important;
+}
+#catalogList .flavor,
+#catalogList .flavor .name,
+#catalogList .flavor .amount {
+  touch-action: pan-y !important;
+}
+#keypadPanel, #keypadPanel.show {
+  touch-action: pan-y !important;
+  overscroll-behavior: auto !important;
+}
+#keypadPanel button {
+  touch-action: manipulation !important;
+}
+
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1600,7 +1631,24 @@ function setSyncState(message){const el=document.querySelector("#syncState");if(
 function save(){localStorage.setItem(keyCat,JSON.stringify(catalog));localStorage.setItem(keyCounts,JSON.stringify(history));if(cloudReady&&!applyingRemote){setSyncState("Guardando cambios…");clearTimeout(saveTimer);saveTimer=setTimeout(pushCloud,350)}}
 async function pushCloud(){if(!cloudReady)return;const payload={id:1,catalog,history,updated_at:new Date().toISOString()};const {error}=await supabase.from("control_latas_data").upsert(payload,{onConflict:"id"});if(error){setSyncState("Error al sincronizar: "+error.message);console.error(error)}else setSyncState("Sincronizado")}
 function applyCloudRow(row){applyingRemote=true;catalog=Array.isArray(row.catalog)&&row.catalog.length?row.catalog:catalog;history=row.history&&typeof row.history==="object"?row.history:history;localStorage.setItem(keyCat,JSON.stringify(catalog));localStorage.setItem(keyCounts,JSON.stringify(history));applyingRemote=false;renderCount();renderDashboard();if(!document.querySelector("#stockView").classList.contains("hidden"))renderStock();if(!document.querySelector("#historyView").classList.contains("hidden"))renderHistory();if(!document.querySelector("#flavorsView").classList.contains("hidden"))renderEdit();setSyncState("Sincronizado")}
-async function initializeCloud(){setSyncState("Cargando inventario compartido…");const {data:row,error}=await supabase.from("control_latas_data").select("id,catalog,history,updated_at").eq("id",1).maybeSingle();if(error){setSyncState("Error de lectura: "+error.message);throw error}if(row){applyCloudRow(row)}else{const {error:insertError}=await supabase.from("control_latas_data").insert({id:1,catalog,history});if(insertError)throw insertError;setSyncState("Inventario inicial guardado")};cloudReady=true;if(realtimeChannel)await supabase.removeChannel(realtimeChannel);realtimeChannel=supabase.channel("control-latas-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"control_latas_data",filter:"id=eq.1"},payload=>{if(payload.new&&cloudReady){clearTimeout(saveTimer);applyCloudRow(payload.new)}}).subscribe();await syncReceivingOptional();setSyncState("Sincronizado")}
+async function initializeCloud(){
+ setSyncState("Cargando inventario compartido…");
+ const {data:row,error}=await supabase.from("control_latas_data").select("id,catalog,history,updated_at").eq("id",1).maybeSingle();
+ if(error){setSyncState("Error de lectura: "+error.message);throw error}
+ // La fila compartida ya debe existir. Si RLS impide verla, Supabase devuelve null:
+ // no debemos intentar insertarla porque puede existir y generar un falso inventario vacío.
+ if(!row){
+   const message="No se pudo leer el registro compartido. Revisar en Supabase la política RLS SELECT para usuarios autenticados de control_latas_data (id=1). No se modificaron ni borraron datos.";
+   setSyncState("Registro compartido no visible: revisar permisos de lectura");
+   throw new Error(message);
+ }
+ applyCloudRow(row);
+ cloudReady=true;
+ if(realtimeChannel)await supabase.removeChannel(realtimeChannel);
+ realtimeChannel=supabase.channel("control-latas-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"control_latas_data",filter:"id=eq.1"},payload=>{if(payload.new&&cloudReady){clearTimeout(saveTimer);applyCloudRow(payload.new)}}).subscribe();
+ await syncReceivingOptional();
+ setSyncState("Sincronizado");
+}
 async function refreshCloud(){
  const button=document.querySelector("#refreshBtn");
  if(!cloudReady){setSyncState("Todavía no está conectado");return}
@@ -2085,3 +2133,22 @@ main{max-width:1120px!important}
  header nav button span{font-size:8px!important}
 }
 </style>
+
+/* Encabezado móvil: fecha a la izquierda y cuenta a la derecha, en una sola fila */
+@media(max-width:760px){
+ #headerTools{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;grid-template-rows:1fr!important;align-items:stretch!important;gap:6px!important;width:100%!important;min-width:0!important}
+ #headerTools .top#countToolbar{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:none!important;min-width:0!important;justify-content:center!important;padding:5px 6px!important}
+ #headerTools .top#countToolbar>div{width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:3px!important}
+ #headerTools .top#countToolbar .muted{display:block!important;font-size:8px!important;text-align:left!important}
+ #headerTools input[type=date]{width:100%!important;max-width:none!important;min-width:0!important;height:32px!important;padding:4px 5px!important;font-size:11px!important}
+ #headerTools #accountBar{grid-column:2!important;grid-row:1!important;width:100%!important;max-width:none!important;min-width:0!important;justify-content:space-between!important;gap:4px!important;padding:5px 5px!important}
+ #headerTools #accountBar>span{min-width:0!important;flex:0 1 auto!important}
+ #headerTools #roleLabel{font-size:8px!important;padding:4px 5px!important}
+ #headerTools #accountActions{gap:4px!important}
+ #headerTools #accountBar button{font-size:9px!important;padding:6px 5px!important;min-height:30px!important}
+}
+@media(max-width:390px){
+ #headerTools{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:4px!important}
+ #headerTools #accountBar button{font-size:8px!important;padding:5px 4px!important}
+ #headerTools #roleLabel{font-size:7px!important;padding:3px 4px!important}
+}
