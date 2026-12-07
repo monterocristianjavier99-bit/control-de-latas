@@ -1610,28 +1610,114 @@ main{max-width:1120px!important}
  header nav button span{font-size:8px!important}
 }
 
-/* En móvil, la marca queda arriba; fecha y cuenta comparten la fila inferior. */
+/* Encabezado móvil: fecha a la izquierda y cuenta a la derecha, en una sola fila */
 @media(max-width:760px){
- .header-main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;min-height:0!important;gap:9px!important;margin-bottom:10px!important}
- .brand-stack{grid-column:1!important;grid-row:1!important;align-items:center!important;justify-self:center!important}
- .brand-icon{width:76px!important;height:66px!important}
- #headerTools{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-rows:1fr!important;align-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important}
- #headerTools .top#countToolbar{grid-column:1!important;grid-row:1!important;display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;justify-content:flex-start!important;padding:6px 8px!important}
+ #headerTools{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;grid-template-rows:1fr!important;align-items:stretch!important;gap:6px!important;width:100%!important;min-width:0!important}
+ #headerTools .top#countToolbar{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:none!important;min-width:0!important;justify-content:center!important;padding:5px 6px!important}
  #headerTools .top#countToolbar>div{width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:3px!important}
- #headerTools .top#countToolbar .muted{display:block!important;font-size:9px!important;text-align:left!important}
- #headerTools input[type=date]{width:100%!important;max-width:none!important;min-width:0!important;height:34px!important;padding:4px 5px!important;font-size:11px!important}
- #headerTools #accountBar{grid-column:2!important;grid-row:1!important;display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;justify-content:space-between!important;gap:4px!important;padding:5px 6px!important}
+ #headerTools .top#countToolbar .muted{display:block!important;font-size:8px!important;text-align:left!important}
+ #headerTools input[type=date]{width:100%!important;max-width:none!important;min-width:0!important;height:32px!important;padding:4px 5px!important;font-size:11px!important}
+ #headerTools #accountBar{grid-column:2!important;grid-row:1!important;width:100%!important;max-width:none!important;min-width:0!important;justify-content:space-between!important;gap:4px!important;padding:5px 5px!important}
  #headerTools #accountBar>span{min-width:0!important;flex:0 1 auto!important}
- #headerTools #roleLabel{font-size:9px!important;padding:4px 5px!important}
+ #headerTools #roleLabel{font-size:8px!important;padding:4px 5px!important}
  #headerTools #accountActions{gap:4px!important}
- #headerTools #accountBar button{font-size:9px!important;padding:6px 5px!important;min-height:32px!important}
+ #headerTools #accountBar button{font-size:9px!important;padding:6px 5px!important;min-height:30px!important}
 }
 @media(max-width:390px){
- #headerTools{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;gap:5px!important}
+ #headerTools{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:4px!important}
  #headerTools #accountBar button{font-size:8px!important;padding:5px 4px!important}
- #headerTools #roleLabel{font-size:8px!important;padding:3px 4px!important}
+ #headerTools #roleLabel{font-size:7px!important;padding:3px 4px!important}
 }
 </style>
+
+<style id="header-layout-final-fix">
+/* Encabezado: cuadros alineados y contenido contenido dentro de cada cuadro. */
+#headerTools{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:8px!important;
+  min-width:0!important;
+}
+#headerTools .top#countToolbar,
+#headerTools #accountBar{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  min-height:64px!important;
+  padding:7px 8px!important;
+  overflow:hidden!important;
+}
+#headerTools .top#countToolbar{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#headerTools .top#countToolbar>div{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:center!important;
+  gap:4px!important;width:100%!important;min-width:0!important;
+}
+#headerTools .top#countToolbar .muted{
+  display:block!important;text-align:center!important;
+  font-size:9px!important;line-height:1.1!important;
+}
+#headerTools input[type=date]{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;height:32px!important;padding:4px 5px!important;
+  font-size:11px!important;text-align:center!important;
+}
+#headerTools #accountBar{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:center!important;
+  gap:5px!important;
+}
+#headerTools #accountBar>span{
+  display:flex!important;align-items:center!important;
+  justify-content:center!important;width:100%!important;min-width:0!important;
+}
+#headerTools #roleLabel{
+  display:inline-flex!important;max-width:100%!important;
+  white-space:nowrap!important;font-size:9px!important;
+  padding:4px 6px!important;
+}
+#headerTools #accountActions{
+  display:flex!important;width:100%!important;min-width:0!important;
+  justify-content:stretch!important;gap:0!important;
+}
+#headerTools #accountBar #refreshBtn{
+  display:flex!important;width:100%!important;min-width:0!important;
+  justify-content:center!important;white-space:nowrap!important;
+  min-height:32px!important;padding:6px 5px!important;
+  font-size:10px!important;
+}
+#headerTools #accountBar #signOutBtn{display:none!important}
+@media(max-width:700px){
+  .header-main{display:flex!important;align-items:center!important;gap:8px!important}
+  .brand-stack{flex:0 0 auto!important;min-width:0!important}
+  #headerTools{
+    flex:1 1 0!important;width:0!important;min-width:0!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:6px!important;
+  }
+  #headerTools .top#countToolbar,
+  #headerTools #accountBar{min-height:66px!important;padding:6px!important}
+}
+@media(max-width:380px){
+  .header-main{gap:6px!important}
+  .brand-icon{width:64px!important;height:46px!important}
+  .theme-toggle{font-size:8px!important;padding:5px 4px!important}
+  #headerTools{gap:5px!important}
+  #headerTools .top#countToolbar,
+  #headerTools #accountBar{padding:5px!important}
+  #headerTools input[type=date]{font-size:10px!important}
+  #headerTools #accountBar #refreshBtn{font-size:9px!important}
+}
+</style>
+
 </head>
 <body>
 <section id="authGate">
@@ -1655,7 +1741,7 @@ main{max-width:1120px!important}
  <div class="panel dashboard-alerts"><div class="section-heading"><h2>⚠️ Stock bajo</h2><button class="smallbtn" data-goto="stock">Ver todos ›</button></div><div id="dashboardLowStock"></div></div>
  <div class="panel"><div class="section-heading"><h2>Últimos movimientos</h2><button class="smallbtn" data-goto="history">Ver historial ›</button></div><div id="dashboardMovements"></div></div>
 </section>
-<div id="accountBar"><span><strong id="accountEmail"></strong><br><span id="roleLabel"></span><br><span id="syncState">Conectando…</span></span><div id="accountActions"><button id="refreshBtn" type="button" title="Actualizar datos">↻ Actualizar</button><button id="signOutBtn">Salir</button></div></div>
+<div id="accountBar"><span><strong id="accountEmail"></strong><br><span id="roleLabel"></span><br><span id="syncState">Conectando…</span></span><div id="accountActions"><button id="refreshBtn" type="button" title="Actualizar datos">↻ Actualizar</button></div></div>
 <section id="countView" class="hidden">
 <div id="printHeading"><h1>CONTROL DE LATAS</h1><div id="printDate"></div><div id="printTotal"></div></div>
 <div class="top" id="countToolbar"><div><div class="muted">FECHA</div><input id="date" type="date"></div></div>
@@ -1782,7 +1868,7 @@ async function authAction(mode){
 }
 document.querySelector("#refreshBtn").addEventListener("click",refreshCloud);
 document.querySelector("#signInBtn").addEventListener("click",()=>authAction("signin"));
-document.querySelector("#signUpBtn").addEventListener("click",()=>authAction("signup"));document.querySelector("#signOutBtn").onclick=async()=>{cloudReady=false;currentRole=null;clearTimeout(saveTimer);if(realtimeChannel)await supabase.removeChannel(realtimeChannel);await supabase.auth.signOut();showAuth("Sesión cerrada.")};
+document.querySelector("#signUpBtn").addEventListener("click",()=>authAction("signup"));
 (async()=>{const {data}=await supabase.auth.getSession();if(data.session?.user && showApp(data.session.user)){try{await initializeCloud()}catch(e){cloudReady=false;setSyncState("No se pudo cargar: "+e.message);alert("No se pudo conectar con el inventario: "+e.message)}}else showAuth()})();
 supabase.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")showAuth()});
 
